@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   downstream-build:
-    uses: ros-controls/ros2_control_ci/.github/workflows/reusable-ros-tooling-macos-build.yml@robostack-macos
+    uses: ros-controls/ros2_control_ci/.github/workflows/reusable-ros-tooling-macos-build.yml@master
     strategy:
       fail-fast: false
       matrix:
