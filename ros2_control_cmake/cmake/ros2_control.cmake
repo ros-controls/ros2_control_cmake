@@ -33,7 +33,6 @@ endmacro()
 
 # set compiler options depending on detected compiler
 macro(set_compiler_options)
-  # for all compilers: MSVC rejects C++20 features like designated initializers with its C++17 default
   # https://docs.ros.org/en/rolling/How-To-Guides/Ament-CMake-Documentation.html#compiler-and-linker-options
   if(NOT CMAKE_C_STANDARD)
     set(CMAKE_C_STANDARD 99)
