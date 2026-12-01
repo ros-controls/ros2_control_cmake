@@ -20,7 +20,7 @@ set_compiler_options()
 export_windows_symbols()
 ```
 
-`set_compiler_options()` selects C99 and C++20 (unless `CMAKE_C_STANDARD`/`CMAKE_CXX_STANDARD` are already set) for every compiler, MSVC included, and enables strict warnings for GCC and Clang.
+`set_compiler_options()` selects C99 and C++20 (unless `CMAKE_C_STANDARD`/`CMAKE_CXX_STANDARD` are already set; C++17 for GCC/Clang without C++20 support) for every compiler, MSVC included, and enables strict warnings for GCC and Clang.
 
 ## Build status
 

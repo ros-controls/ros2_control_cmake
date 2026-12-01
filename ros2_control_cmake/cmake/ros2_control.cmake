@@ -37,10 +37,6 @@ macro(set_compiler_options)
   if(NOT CMAKE_C_STANDARD)
     set(CMAKE_C_STANDARD 99)
   endif()
-  if(NOT CMAKE_CXX_STANDARD)
-    set(CMAKE_CXX_STANDARD 20)
-  endif()
-  set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
   if(CMAKE_CXX_COMPILER_ID MATCHES "(GNU|Clang)")
     add_compile_options(
@@ -58,12 +54,6 @@ macro(set_compiler_options)
     )
     message(STATUS "Compiler warnings enabled for ${CMAKE_CXX_COMPILER_ID}")
 
-<<<<<<< HEAD
-    # https://docs.ros.org/en/rolling/How-To-Guides/Ament-CMake-Documentation.html#compiler-and-linker-options
-    if(NOT CMAKE_C_STANDARD)
-      set(CMAKE_C_STANDARD 99)
-    endif()
-
     include(CheckCXXCompilerFlag)
     check_cxx_compiler_flag("-std=c++20" COMPILER_SUPPORTS_CXX20)
     check_cxx_compiler_flag("-std=c++17" COMPILER_SUPPORTS_CXX17)
@@ -77,10 +67,6 @@ macro(set_compiler_options)
       endif()
     endif()
 
-    set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-=======
->>>>>>> 7aff391 (Set C++20 in set_compiler_options for MSVC too (#54))
     # Extract major version if g++ is used
     if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
       extract_gcc_version()
@@ -100,6 +86,12 @@ macro(set_compiler_options)
       )
     endif()
   endif()
+
+  # compilers without the -std flag check above, e.g. MSVC
+  if(NOT CMAKE_CXX_STANDARD)
+    set(CMAKE_CXX_STANDARD 20)
+  endif()
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
 endmacro()
 
 # using this instead of visibility macros
